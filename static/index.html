@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تمور القصيم — خدمة العملاء</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --paper: #fbf9f5;
+      --ink: #3b2a1e;
+      --muted: #6e594a;
+      --accent: #5c3a21;
+      --accent-dark: #432815;
+      --gold: #b88b4a;
+      --line: #e4d8c8;
+      --bubble-bot: #efe6dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #fcfaf6 0%, var(--bg) 65%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 36px 20px 96px;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .badge-tag {
+      background: #efe5d6;
+      color: var(--accent);
+      border: 1px solid #dcc9ae;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .logo-ring {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: var(--paper);
+      box-shadow: 0 12px 28px rgba(59, 42, 30, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+    }
+
+    .logo-ring svg { width: 72px; height: 72px; }
+    .logo-ring span { font-size: 13px; font-weight: 700; color: var(--accent); }
+
+    h1 { font-size: 40px; letter-spacing: -0.5px; color: var(--ink); }
+    .subtitle { font-size: 17px; color: var(--gold); font-weight: 600; margin-top: -10px; }
+
+    .story {
+      max-width: 680px;
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .products {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .product-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 12px;
+      box-shadow: 0 6px 18px rgba(59, 42, 30, 0.05);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .product-card strong { display: block; font-size: 17px; margin-bottom: 4px; color: var(--ink); }
+    .product-card small { font-size: 12px; color: var(--muted); }
+
+    .chat-launcher {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(59, 42, 30, 0.25);
+      z-index: 20;
+    }
+
+    .chat-launcher:hover { background: var(--accent-dark); }
+
+    .chat-widget {
+      position: fixed;
+      bottom: 78px;
+      right: 22px;
+      width: 365px;
+      max-width: calc(100vw - 32px);
+      height: 510px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 18px 44px rgba(34, 21, 12, 0.26);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 30;
+    }
+
+    .chat-widget.hidden { display: none; }
+
+    .chat-header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-header strong { display: block; font-size: 15px; }
+    .chat-header small { font-size: 11px; opacity: 0.85; }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 19px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #faf6f1;
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      text-align: right;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bubble-bot);
+      color: #2c1d13;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border-bottom-left-radius: 4px;
+    }
+
+    .quick-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 12px 4px;
+      background: #fff;
+      border-top: 1px solid #eee4d8;
+    }
+
+    .quick-btn {
+      border: 1px solid #d4c1ab;
+      background: #fbf8f4;
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-btn:hover { background: #f2e8dc; }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px 12px;
+      background: #fff;
+    }
+
+    .chat-form input {
+      flex: 1;
+      border: 1px solid #d4c1ab;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .chat-form input:focus { border-color: var(--accent); }
+
+    .chat-form button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="badge-tag">Assignment 13 · Telegram Webhook + Render</div>
+
+    <div class="logo-ring" aria-hidden="true">
+      <svg viewBox="0 0 80 80" fill="none">
+        <path d="M40 66V30" stroke="#5c3a21" stroke-width="4" stroke-linecap="round"/>
+        <path d="M40 32C28 20 16 22 10 30C21 30 31 32 40 38" stroke="#4d7c3f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M40 32C52 20 64 22 70 30C59 30 49 32 40 38" stroke="#4d7c3f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M40 28C32 14 22 10 15 13C24 18 32 23 40 30" stroke="#6a9b54" stroke-width="3" stroke-linecap="round"/>
+        <path d="M40 28C48 14 58 10 65 13C56 18 48 23 40 30" stroke="#6a9b54" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="35" cy="41" r="4" fill="#b88b4a"/>
+        <circle cx="45" cy="41" r="4" fill="#b88b4a"/>
+      </svg>
+      <span>تمور القصيم</span>
+    </div>
+
+    <h1>تمور القصيم</h1>
+    <p class="subtitle">من النخلة إلى مائدتك... بطعم الأصالة</p>
+
+    <p class="story">
+      التمر رفيق موائدنا منذ القدم، وزاد الصائم عند فطوره، وهدية الكرم في المجالس. نختار لكم أجود الأنواع من مزارع موثوقة، ونحفظها ونغلّفها بعناية لتصلكم طازجة كما قُطفت. غنيّ بالألياف والمعادن والطاقة الطبيعية، وحبّات قليلة منه تكفي لتمنحك النشاط طوال اليوم.
+    </p>
+
+    <section class="products" aria-label="أنواع التمور">
+      <div class="product-card" onclick="sendText('طلب 1001')">
+        <strong>عجوة</strong>
+        <small>طرية وغنية بالطعم</small>
+      </div>
+      <div class="product-card" onclick="sendText('طلب 1002')">
+        <strong>مجدول</strong>
+        <small>ملك التمور حجمًا</small>
+      </div>
+      <div class="product-card" onclick="sendText('طلب 1003')">
+        <strong>برحي</strong>
+        <small>حلاوة خفيفة ناعمة</small>
+      </div>
+      <div class="product-card" onclick="sendText('قائمة')">
+        <strong>زهدي</strong>
+        <small>مثالي للطبخ والمعمول</small>
+      </div>
+    </section>
+  </main>
+
+  <aside class="chat-widget" id="widget" aria-label="مساعد خدمة العملاء">
+    <div class="chat-header">
+      <div>
+        <strong>مساعد تمور القصيم</strong>
+        <small>يرد عليك فوراً</small>
+      </div>
+      <button class="close-btn" type="button" onclick="toggleWidget()" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="msg bot">أهلاً بك في خدمة عملاء تمور القصيم 👋
+أستطيع مساعدتك في:
+1️⃣ حالة الطلب — اكتب مثلاً: طلب 1001
+2️⃣ تقديم شكوى — اكتب: شكوى
+3️⃣ ساعات العمل — اكتب: ساعات العمل
+اكتب «قائمة» في أي وقت لعرض هذه الخيارات.</div>
+    </div>
+
+    <div class="quick-row">
+      <button class="quick-btn" type="button" onclick="sendText('طلب 1001')">حالة طلب</button>
+      <button class="quick-btn" type="button" onclick="sendText('شكوى')">شكوى</button>
+      <button class="quick-btn" type="button" onclick="sendText('ساعات العمل')">ساعات العمل</button>
+    </div>
+
+    <form class="chat-form" onsubmit="onSubmit(event)">
+      <input id="input" type="text" placeholder="اكتب رسالتك..." autocomplete="off" />
+      <button type="submit">إرسال</button>
+    </form>
+  </aside>
+
+  <button class="chat-launcher" type="button" onclick="toggleWidget()">ابدأ المحادثة</button>
+
+  <script>
+    const widget = document.getElementById("widget");
+    const messages = document.getElementById("messages");
+    const input = document.getElementById("input");
+
+    function toggleWidget() {
+      widget.classList.toggle("hidden");
+    }
+
+    function addMsg(text, type) {
+      const el = document.createElement("div");
+      el.className = `msg ${type}`;
+      el.textContent = text;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function onSubmit(event) {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      sendText(text);
+    }
+
+    async function sendText(text) {
+      widget.classList.remove("hidden");
+      addMsg(text, "user");
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        addMsg(data.reply || "لا يوجد رد حالياً.", "bot");
+      } catch (err) {
+        addMsg("تعذّر الاتصال بالخادم، تأكد من تشغيل السيرفر.", "bot");
+      }
+    }
+  </script>
+</body>
+</html>
